@@ -14,6 +14,13 @@ find_package(sensor_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 
+set(WT_IMU_ROS_DEPENDENCIES
+  ${rclcpp_TARGETS}
+  ${sensor_msgs_TARGETS}
+  ${geometry_msgs_TARGETS}
+  ${std_msgs_TARGETS}
+)
+
 add_library(wt_imu_protocol src/wit_protocol.cpp)
 target_include_directories(wt_imu_protocol PUBLIC include)
 
@@ -23,8 +30,7 @@ add_executable(wt_imu_node
   src/topic_publishers.cpp
   src/wit_commands.cpp)
 target_include_directories(wt_imu_node PRIVATE include)
-ament_target_dependencies(wt_imu_node rclcpp sensor_msgs geometry_msgs std_msgs)
-target_link_libraries(wt_imu_node wt_imu_protocol)
+target_link_libraries(wt_imu_node wt_imu_protocol ${WT_IMU_ROS_DEPENDENCIES})
 
 install(TARGETS wt_imu_node wt_imu_protocol
   ARCHIVE DESTINATION lib
